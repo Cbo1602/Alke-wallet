@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wallet - Menú Principal</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <style>
+        body {
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .btn{
+            margin-bottom:10px;
+            width:100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Menú Principal</h2>
+
+    <div class="form-group">
+        <p>Dinero en cuenta:</p>
+        <h3>$ <span id="balance"></span></h3>
+    </div>
+
+    <button id="btnDepositar" class="btn btn-primary">Depositar</button>
+
+    <button id="btnEnviar" class="btn btn-primary">Enviar Dinero</button>
+
+    <button id="btnMovimientos" class="btn btn-primary">Últimos Movimientos</button>
+
+    <p id="leyenda" class="mt-3 font-weight-bold"></p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+$(document).ready(function(){
+
+    // Mostrar saldo
+    // Mostrar saldo
+    // 1. Intentamos obtener el saldo actual
+    let balance = localStorage.getItem("balance");
+
+    // 2. Si no existe (es la primera vez que abre la app), lo seteamos en 60000
+    if (balance === null) {
+        balance = 60000;
+        localStorage.setItem("balance", balance);
+    } else {
+        balance = Number(balance);
+    }
+
+    // 3. Lo mostramos formateado en la pantalla
+    $("#balance").text(balance.toLocaleString("es-CL"));
+    // Botón Depositar
+    $("#btnDepositar").click(function(){
+
+        $("#leyenda").text("Redirigiendo a Depositar...");
+
+        setTimeout(function(){
+            window.location.href = "deposit.html";
+        },500);
+
+    });
+
+    // Botón Enviar Dinero
+    $("#btnEnviar").click(function(){
+
+        $("#leyenda").text("Redirigiendo a Enviar Dinero...");
+
+        setTimeout(function(){
+            window.location.href = "sendmoney.html";
+        },500);
+
+    });
+
+    // Botón Últimos Movimientos
+    $("#btnMovimientos").click(function(){
+
+        $("#leyenda").text("Redirigiendo a Últimos Movimientos...");
+
+        setTimeout(function(){
+            window.location.href = "transactions.html";
+        },500);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

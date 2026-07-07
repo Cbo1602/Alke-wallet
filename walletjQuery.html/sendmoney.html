@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wallet - Enviar Dinero</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <style>
+        body {
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        #btnEnviar {
+            display: none;
+        }
+
+        .list-group-item.active {
+            background-color: #d4edda;
+            color: black;
+            border-color: #28a745;
+        }
+
+        input {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Enviar Dinero</h2>
+
+    <div class="form-group">
+        <label for="searchContact">Buscar en la agenda:</label>
+        <input type="text" class="form-control" id="searchContact" placeholder="Buscar contacto">
+    </div>
+
+    <button class="btn btn-primary mb-3" data-toggle="modal" data-target="#modalContacto">
+        Agregar nuevo contacto
+    </button>
+
+    <h4>Contactos</h4>
+
+    <ul id="contactList" class="list-group">
+
+        <li class="list-group-item">
+            <input type="radio" name="contacto">
+            <div class="contact-info">
+                <span class="contact-name">John Doe</span><br>
+                <span class="contact-details">
+                    CBU: 123456789 - Alias: john.doe - Banco: ABC Bank
+                </span>
+            </div>
+        </li>
+
+        <li class="list-group-item">
+            <input type="radio" name="contacto">
+            <div class="contact-info">
+                <span class="contact-name">Jane Smith</span><br>
+                <span class="contact-details">
+                    CBU: 987654321 - Alias: jane.smith - Banco: XYZ Bank
+                </span>
+            </div>
+        </li>
+
+    </ul>
+
+    <br>
+
+    <button id="btnEnviar" class="btn btn-success">
+        Enviar dinero
+    </button>
+
+    <a href="menu.html" class="btn btn-secondary">
+        Volver al Menú Principal
+    </a>
+
+    <br><br>
+
+    <div id="mensaje"></div>
+
+</div>
+
+<!-- Modal -->
+
+<div class="modal fade" id="modalContacto">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5>Nuevo Contacto</h5>
+
+                <button class="close" data-dismiss="modal">
+                    &times;
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <input type="text" id="nombre" class="form-control" placeholder="Nombre">
+
+                <input type="text" id="cbu" class="form-control" placeholder="CBU">
+
+                <input type="text" id="alias" class="form-control" placeholder="Alias">
+
+                <input type="text" id="banco" class="form-control" placeholder="Banco">
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button id="guardarContacto" class="btn btn-primary">
+                    Guardar
+                </button>
+
+                <button class="btn btn-secondary" data-dismiss="modal">
+                    Cancelar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+<script>
+
+$(document).ready(function(){
+
+    // Ocultar botón Enviar
+    $("#btnEnviar").hide();
+
+    // Buscar contacto
+
+    $("#searchContact").keyup(function(){
+
+        let texto = $(this).val().toLowerCase();
+
+        $("#contactList li").filter(function(){
+
+            $(this).toggle(
+                $(this).text().toLowerCase().indexOf(texto) > -1
+            );
+
+        });
+
+    });
+
+    // Guardar contacto
+
+    $("#guardarContacto").click(function(){
+
+        let nombre=$("#nombre").val();
+        let cbu=$("#cbu").val();
+        let alias=$("#alias").val();
+        let banco=$("#banco").val();
+
+        if(nombre=="" || cbu=="" || alias=="" || banco==""){
+
+            $("#mensaje").html(
+            '<div class="alert alert-danger">Debe completar todos los campos.</div>'
+            );
+
+            return;
+        }
+
+        if(cbu.length!=9){
+
+            $("#mensaje").html(
+            '<div class="alert alert-danger">El CBU debe tener 9 dígitos.</div>'
+            );
+
+            return;
+        }
+
+        $("#contactList").append(
+
+        `<li class="list-group-item">
+
+            <input type="radio" name="contacto">
+
+            <div class="contact-info">
+
+                <span class="contact-name">${nombre}</span><br>
+
+                <span class="contact-details">
+
+                CBU: ${cbu} - Alias: ${alias} - Banco: ${banco}
+
+                </span>
+
+            </div>
+
+        </li>`
+
+        );
+
+        $("#nombre").val("");
+        $("#cbu").val("");
+        $("#alias").val("");
+        $("#banco").val("");
+
+        $("#mensaje").html(
+        '<div class="alert alert-success">Contacto agregado correctamente.</div>'
+        );
+
+        $("#modalContacto").modal("hide");
+
+    });
+
+    // Seleccionar contacto
+
+    $(document).on("change","input[name='contacto']",function(){
+
+        $("#btnEnviar").show();
+
+        $("#contactList li").removeClass("active");
+
+        $(this).closest("li").addClass("active");
+
+    });
+
+   // Enviar dinero
+    $("#btnEnviar").click(function(){
+
+        let monto = Number(prompt("Ingrese el monto a transferir"));
+
+        // Validar que sea un número válido y mayor a cero
+        if(isNaN(monto) || monto <= 0){
+            $("#mensaje").html(
+                '<div class="alert alert-danger">Monto inválido.</div>'
+            );
+            return;
+        }
+
+        // Obtener el balance actual (Si no existe en localStorage, se fija en 60000 por primera vez)
+        let balance = localStorage.getItem("balance") !== null 
+                      ? Number(localStorage.getItem("balance")) 
+                      : 60000;
+
+        if(monto > balance){
+            $("#mensaje").html(
+                '<div class="alert alert-danger">No tiene saldo suficiente.</div>'
+            );
+            return;
+        }
+
+        if(confirm("¿Está seguro de realizar la transferencia?")){
+            // Restar y actualizar
+            balance = balance - monto;
+            localStorage.setItem("balance", balance);
+          
+            $("#mensaje").html(
+                `<div class="alert alert-success">Transferencia realizada con éxito. Nuevo saldo: $${balance}</div>`
+            );
+        }
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

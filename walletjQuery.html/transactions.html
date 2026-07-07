@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wallet - Transactions</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <style>
+        body {
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Últimos Movimientos</h2>
+
+    <div class="form-group">
+
+        <label>Filtrar por tipo:</label>
+
+        <select id="filtro" class="form-control">
+
+            <option value="todos">Todos</option>
+            <option value="compra">Compra</option>
+            <option value="deposito">Depósito</option>
+            <option value="transferencia">Transferencia recibida</option>
+
+        </select>
+
+    </div>
+
+    <ul id="listaMovimientos" class="list-group"></ul>
+
+    <br>
+
+    <a href="menu.html" class="btn btn-secondary">
+        Volver al Menú Principal
+    </a>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+// Lista ficticia de transacciones
+
+let listaTransacciones = [
+
+    {tipo:"compra", descripcion:"Compra en línea", monto:50},
+
+    {tipo:"deposito", descripcion:"Depósito", monto:100},
+
+    {tipo:"transferencia", descripcion:"Transferencia recibida", monto:75},
+
+    {tipo:"compra", descripcion:"Compra en línea", monto:5550},
+
+    {tipo:"deposito", descripcion:"Depósito misma cuenta", monto:10500},
+
+    {tipo:"transferencia", descripcion:"Transferencia recibida", monto:7575}
+
+];
+
+// Función para mostrar el nombre del tipo
+
+function getTipoTransaccion(tipo){
+
+    if(tipo=="compra"){
+        return "Compra";
+    }
+
+    if(tipo=="deposito"){
+        return "Depósito";
+    }
+
+    if(tipo=="transferencia"){
+        return "Transferencia recibida";
+    }
+
+}
+
+// Mostrar movimientos
+
+function mostrarUltimosMovimientos(filtro){
+
+    $("#listaMovimientos").empty();
+
+    $.each(listaTransacciones,function(i,transaccion){
+
+        if(filtro=="todos" || transaccion.tipo==filtro){
+
+            $("#listaMovimientos").append(
+
+                "<li class='list-group-item'>"
+
+                + getTipoTransaccion(transaccion.tipo)
+
+                + " - $"
+
+                + transaccion.monto.toLocaleString("es-CL")
+
+                + "</li>"
+
+            );
+
+        }
+
+    });
+
+}
+
+// Al cargar la página
+
+$(document).ready(function(){
+
+    mostrarUltimosMovimientos("todos");
+
+    $("#filtro").change(function(){
+
+        mostrarUltimosMovimientos($(this).val());
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

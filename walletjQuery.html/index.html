@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet - Login</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <style>
+        body {
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Iniciar Sesión</h2>
+
+    <!-- Aquí aparecerán las alertas -->
+    <div id="mensaje"></div>
+
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" class="form-control" id="email" placeholder="Enter email">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" class="form-control" id="password" placeholder="Enter password">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+
+    <br>
+    <a href="menu.html" class="btn btn-secondary">Ir al menú principal</a>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+<script>
+$(document).ready(function () {
+
+    // Manejar el envío del formulario con jQuery
+    $('#loginForm').submit(function (e) {
+        e.preventDefault();
+
+        // Obtener valores con selectores jQuery
+        let email = $('#email').val();
+        let password = $('#password').val();
+
+        // Validación simple
+        if (email === 'admin@wallet.com' && password === '1234') {
+
+            // Alerta de éxito con Bootstrap
+            $('#mensaje').html(`
+                <div class="alert alert-success" role="alert">
+                    Inicio de sesión exitoso. Redirigiendo...
+                </div>
+            `);
+
+            // Redirección después de 2 segundos
+            setTimeout(function () {
+                window.location.href = 'menu.html';
+            }, 2000);
+
+        } else {
+
+            // Alerta de error con Bootstrap
+            $('#mensaje').html(`
+                <div class="alert alert-danger" role="alert">
+                    Correo o contraseña incorrectos.
+                </div>
+            `);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
